@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { obtenerMaterias } from "../services/materias.js"
+import { Link } from "react-router"
 
 const Index = () => {
     const [materias, setMaterias] = useState([]) //aquí se irán cargando las materias
@@ -24,6 +25,8 @@ const Index = () => {
             <header className="cabecera">
                 <h1>Fichas Primaria</h1>
             </header>
+            
+            <Link to="/catalogo">Ver todas las fichas</Link> 
 
             <section className="materias">
                 <h2>Asignaturas</h2>
