@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, Link } from 'react-router';
 import { iniciarSesion } from '../services/usuarios.js';
 
 const Login = () => {
@@ -47,6 +47,8 @@ const Login = () => {
 
                 <button type="submit">Entrar</button>
             </form>
+
+            <p>¿No tienes cuenta? <Link to="/registro">Regístrate</Link></p>
         </main>
     );
 }

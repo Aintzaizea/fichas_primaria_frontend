@@ -21,3 +21,24 @@ export const iniciarSesion = async (email, password) => {
         throw error;
     }
 }
+
+//registramos un padre o madre nuevo
+export const registrarUsuario = async (nombre, email, password) => {
+    try {
+        const respuesta = await fetch(`${VITE_API_URL}/api/usuarios/registro`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre, email, password })
+        });
+
+        const datos = await respuesta.json()
+        if (!respuesta.ok) {
+            throw new Error(datos.error || "Error al registrar el usuario")
+        }
+        //si va bien nos devuelve el usuario creado
+        return datos;
+    } catch (error) {
+        console.error('Error al registrar el usuario:', error)
+        throw error;
+    }
+}
