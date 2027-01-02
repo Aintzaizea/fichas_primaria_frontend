@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router';
-
+import AltaUsuario from '../components/AltaUsuario.jsx';
 
 const Panel = () => {
   const navigate = useNavigate()
@@ -14,8 +14,11 @@ const Panel = () => {
 
   return (
     <main className="panel">
-      <h1>¡Hola {usuario.nombree}!</h1>
+      <h1>¡Hola {usuario.nombre}!</h1>
       <button onClick={cerrarSesion}>Cerrar sesión</button>
+
+      {/* el admin puede dar de alta profesores y editores */}
+      {usuario.rol === "admin" && <AltaUsuario />}
     </main>
   );
 };

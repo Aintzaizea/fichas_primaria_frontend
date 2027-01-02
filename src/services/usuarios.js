@@ -42,3 +42,29 @@ export const registrarUsuario = async (nombre, email, password) => {
         throw error;
     }
 }
+
+//el admin da de alta a un profesor o a un editor
+export const crearUsuarioAdmin = async (nombre, email, password, rol) => {
+    try {
+        //el token va en la cabecera para que el backend sepa que eres admin
+        const token = localStorage.getItem("token")
+        const respuesta = await fetch(`${VITE_API_URL}/api/usuarios`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ nombre, email, password, rol })
+        });
+
+        const datos = await respuesta.json()
+        if (!respuesta.ok) {
+            throw new Error(datos.error || "Error al crear el usuario")
+        }
+        //si va bien nos devuelve el usuario creado
+        return datos;
+    } catch (error) {
+        console.error('Error al crear el usuario:', error)
+        throw error;
+    }
+}
