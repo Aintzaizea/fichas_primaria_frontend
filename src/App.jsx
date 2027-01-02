@@ -16,10 +16,10 @@ const App = () => {
       <Route path="/fichas/:id" element={<Ficha />} />
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Registro />} />
-      <Route
+     <Route
         path="/panel"
         element={
-          <RutaProtegida>
+          <RutaProtegida roles={["padre", "profesor", "editor", "admin"]}>
             <Panel />
           </RutaProtegida>
         }

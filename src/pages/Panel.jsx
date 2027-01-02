@@ -2,20 +2,19 @@ import { useNavigate } from 'react-router';
 
 
 const Panel = () => {
-    const navigate = useNavigate()
-    const usuario = JSON.parse(localStorage.getItem("usuario"))
+  const navigate = useNavigate()
+  const usuario = JSON.parse(localStorage.getItem("usuario"))
 
-
-const cerrarSesion = () => {
+  //cuando cerramos sesión se borra el token y el usuario
+  const cerrarSesion = () => {
     localStorage.removeItem("token")
     localStorage.removeItem("usuario")
     navigate("/login")
-}
+  }
 
- return (
+  return (
     <main className="panel">
-      <h1>¡Hola {usuario.nombre}!</h1>
-      <p>Tienes un rol de {usuario.rol}</p>
+      <h1>¡Hola {usuario.nombree}!</h1>
       <button onClick={cerrarSesion}>Cerrar sesión</button>
     </main>
   );

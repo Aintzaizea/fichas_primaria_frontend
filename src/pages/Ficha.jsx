@@ -36,7 +36,7 @@ if (error) {
       <p>{ficha.descripcion}</p>
       <p>Nivel: {ficha.nivel}º</p>
 
-      <article //esto es lo del domPurufy para evitar cosas malas
+      <article //esto es lo del domPurify para evitar codigo malicioso en el HTML
         className="contenido"
         dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(ficha.contenido) }}
       />

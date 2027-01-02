@@ -1,6 +1,6 @@
 import { Navigate } from "react-router"
 
-const RutaProtegida = ({children}) => {
+const RutaProtegida = ({children, roles}) => {
 
     //busca el token guardado en el localstorage
     const token = localStorage.getItem("token")
@@ -11,8 +11,8 @@ const RutaProtegida = ({children}) => {
     if (!token || !usuario)  {
         return <Navigate to="/login"/>
     }
-    //si no eres admon, a la portada
-    if (usuario.rol !=="admin") {
+    //si la ruta pides roles y no tiene, se va a la portada
+    if (roles && !roles.includes(usuario.rol)) {
         return <Navigate to="/" />
     }
     //todo bien? enseña la página
